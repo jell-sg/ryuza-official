@@ -140,6 +140,223 @@ footer{text-align:center;color:#77768b;font-size:11px;margin-top:30px}.toast{pos
   button:hover { filter: none; box-shadow: none; }
 }
 
+
+
+/* Layout katalog 4 kolom yang lebih rapi */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.card {
+  min-width: 0;
+  border-radius: 17px;
+}
+.cardbody {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 11px;
+  min-height: 0;
+  height: 100%;
+  padding: 12px;
+}
+.thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  flex: none;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 12px;
+}
+.cardcontent { width: 100%; min-width: 0; }
+.cardcontent h2 {
+  min-height: 2.6em;
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.cardcontent .actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+}
+.cardcontent .actions button {
+  min-width: 0;
+  width: 100%;
+  min-height: 39px;
+  padding: 8px 5px;
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: normal;
+}
+@media (max-width: 1050px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+}
+@media (max-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .cardbody { padding: 10px; gap: 9px; }
+  .cardcontent h2 { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .grid { gap: 8px; }
+  .cardbody { padding: 8px; }
+  .cardcontent h2 { font-size: 12px; }
+  .cardcontent .actions { gap: 5px; }
+  .cardcontent .actions button { font-size: 9px; min-height: 36px; }
+}
+
+
+
+/* Paksa katalog tetap 4 kolom ke samping pada semua ukuran layar */
+.grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px;
+}
+.cardbody {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  height: 100%;
+  padding: 9px;
+}
+.thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex: none;
+  object-fit: cover;
+}
+.cardcontent { min-width: 0; width: 100%; }
+.cardcontent h2 {
+  min-height: 0;
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.cardcontent .actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+.cardcontent .actions button {
+  min-width: 0;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 3px;
+  font-size: 10px;
+  white-space: normal;
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px; }
+  .card { border-radius: 10px; }
+  .cardbody { padding: 5px; gap: 5px; }
+  .thumb { aspect-ratio: 1 / 1; border-radius: 7px; }
+  .cardcontent h2 { font-size: 9px; line-height: 1.2; margin-bottom: 5px; }
+  .cardcontent .actions { grid-template-columns: 1fr; gap: 4px; }
+  .cardcontent .actions button {
+    min-height: 27px;
+    padding: 4px 2px;
+    font-size: 8px;
+    border-radius: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 4px; }
+  .cardbody { padding: 4px; }
+  .cardcontent h2 { font-size: 8px; }
+  .cardcontent .actions button { font-size: 7px; min-height: 25px; }
+}
+
+
+
+/* Ratakan posisi tombol salin pada semua kartu */
+#list {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+#list .bio-group {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+}
+#list .card {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+#list .cardbody {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+}
+#list .cardcontent {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+#list .cardcontent h2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.5em;
+  max-height: 2.5em;
+  line-height: 1.25em;
+  overflow-wrap: anywhere;
+}
+#list .cardcontent .actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: auto;
+}
+#list .cardcontent .actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 5px 3px;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: center;
+  box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  #list .cardcontent h2 {
+    min-height: 2.5em;
+    max-height: 2.5em;
+    font-size: 9px;
+  }
+  #list .cardcontent .actions button {
+    min-height: 26px;
+    height: 26px;
+    font-size: 8px;
+  }
+}
+@media (max-width: 360px) {
+  #list .cardcontent .actions button {
+    font-size: 7px;
+    letter-spacing: -0.02em;
+  }
+}
+
 </style>
 </head>
 <body><main class="wrap">
