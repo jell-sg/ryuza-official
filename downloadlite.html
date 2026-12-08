@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Ryuza Official</title>
 <style>
 :root{color-scheme:dark;--bg:#090d18;--panel:#121a2b;--line:#26334b;--accent:#ed334d;--text:#f4f6fb;--muted:#9eabc2}
@@ -277,6 +280,23 @@ footer{text-align:center;color:#73819b;font-size:11px;padding:25px}
 </div>
 
 <script>
+/* Bersihkan cache aplikasi saat halaman dibuka ulang.
+   Catatan: browser tidak mengizinkan halaman menghapus HTTP cache umum. */
+(async function clearAppCacheOnReload(){
+ try {
+  if ('caches' in window) {
+   const cacheNames = await caches.keys();
+   await Promise.all(cacheNames.map(name => caches.delete(name)));
+  }
+ } catch (error) { console.warn('Cache Storage tidak dapat dibersihkan:', error); }
+ try {
+  if ('serviceWorker' in navigator) {
+   const registrations = await navigator.serviceWorker.getRegistrations();
+   await Promise.all(registrations.map(registration => registration.unregister()));
+  }
+ } catch (error) { console.warn('Service Worker tidak dapat dilepas:', error); }
+})();
+
 const skins=[
   {
     "title": "Bruno Collector",
