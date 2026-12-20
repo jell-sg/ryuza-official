@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1020">
+<title>MF932 • Control Center</title>
+<style>
+:root{--bg:#0a1020;--surface:#111b2d;--surface2:#17243a;--stroke:#293a55;--text:#edf4ff;--muted:#8fa2bd;--cyan:#5de0e8;--blue:#8297ff;--green:#59d6a2;--amber:#ffc36e;--red:#ff7c8c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#23476b 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Segoe UI,sans-serif}button,a,input{font:inherit}a{color:inherit;text-decoration:none}.shell{max-width:1450px;margin:auto;padding:20px;display:grid;grid-template-columns:245px 1fr;gap:20px}.side,.panel{background:linear-gradient(145deg,#15233a,#101a2a);border:1px solid var(--stroke);border-radius:22px;box-shadow:0 20px 55px #0003}.side{height:calc(100vh - 40px);position:sticky;top:20px;padding:17px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:5px 4px 22px}.mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#071322;font-weight:950;font-size:20px}.brand b{display:block;font-size:13px;letter-spacing:.09em}.brand small{color:var(--muted);font-size:11px}.group{font-size:10px;color:#657c9c;font-weight:800;letter-spacing:.16em;margin:13px 8px 7px}.nav{display:grid;gap:5px}.nav a{padding:10px 11px;border-radius:11px;color:#afc0d7;display:flex;align-items:center;gap:11px}.nav a:hover,.nav a.active{background:#233854;color:#fff}.nav a.active{box-shadow:inset 3px 0 var(--cyan)}.sym{width:20px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border-top:1px solid var(--stroke);padding:14px 4px 2px;color:#7890ae;font-size:11px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:3px 0 18px}.kicker{font-size:10px;letter-spacing:.18em;color:var(--cyan);font-weight:900}.top h1{margin:4px 0 0;font-size:clamp(22px,3vw,31px);letter-spacing:-.04em}.topactions{display:flex;gap:8px;align-items:center}.chip{border:1px solid var(--stroke);border-radius:999px;padding:8px 11px;color:#b9c9df;background:#14233a;font-size:11px}.button{border:1px solid var(--stroke);background:#1b2c46;color:#edf4ff;border-radius:11px;padding:10px 13px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}.button.primary{border:0;color:#061321;background:linear-gradient(120deg,#5de0e8,#8d9aff)}.button.warn{border-color:#755339;color:#ffd49b}.hero{padding:24px;display:grid;grid-template-columns:1.3fr .7fr;gap:15px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:#58d9e51c;right:10%;top:-130px;pointer-events:none}.hero h2{font-size:27px;line-height:1.2;margin:8px 0}.hero p{color:var(--muted);max-width:580px;margin:0 0 17px}.heroart{display:grid;place-items:center}.mifi{width:118px;height:166px;border-radius:25px;background:linear-gradient(145deg,#4a5e79,#101a2b 65%);border:1px solid #7186a1;box-shadow:0 22px 35px #0008;position:relative;transform:rotate(7deg)}.mifi:before{content:"";position:absolute;inset:12px 12px 42px;border-radius:14px;background:linear-gradient(145deg,#07111e,#1c3447);border:1px solid #60758c}.mifi:after{content:"HI-NET  MF932";position:absolute;bottom:15px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.1em;color:#c3d5e8}.screen{position:absolute;top:37px;left:0;right:0;text-align:center;color:var(--green);font-size:12px;font-weight:850;z-index:1}.actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.metric{padding:15px}.metrichead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.metricicon{width:33px;height:33px;border-radius:11px;background:#213752;display:grid;place-items:center;font-size:16px}.metric strong{display:block;font-size:23px;letter-spacing:-.04em;margin:11px 0 1px}.metric small{font-size:10px;color:var(--muted)}.section{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}.section h3{font-size:16px;margin:0}.section span{font-size:11px;color:var(--muted)}.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.panel{padding:17px}.panel h3{font-size:15px;margin:0 0 3px}.muted{color:var(--muted);font-size:11px}.quick{display:grid;gap:8px;margin-top:13px}.quick a{background:#182a43;border:1px solid #263b57;border-radius:12px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:9px}.quick a span small{display:block;color:var(--muted);font-size:10px}.arrow{color:var(--cyan);font-weight:900}.notice{padding:12px 14px;border:1px solid #654e31;background:#342b20;color:#ffdaa5;border-radius:12px;font-size:11px;margin-top:14px}.notice.info{background:#142b40;border-color:#2a506b;color:#bdeaf4}.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.item{padding:17px}.itemhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.itemicon{width:37px;height:37px;border-radius:12px;background:#203650;display:grid;place-items:center}.item h3{margin:0;font-size:14px}.item p{margin:2px 0 0;color:var(--muted);font-size:10px}.item .button{margin-top:12px}.rowline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #263750;font-size:11px}.rowline:last-child{border:0}.rowline span{color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:10px;color:#aabbd1}.field input,.field select{width:100%;padding:10px;background:#0c1728;color:var(--text);border:1px solid #314660;border-radius:10px;min-width:0}.field input:focus,.field select:focus{outline:1px solid var(--cyan)}.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed #3a506b;border-radius:12px;margin-top:12px;font-size:11px}.foot{padding:20px;text-align:center;color:#647b98;font-size:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,15px);opacity:0;transition:.2s;background:#eaf8ff;color:#102138;padding:10px 15px;border-radius:11px;z-index:8;font-weight:700;box-shadow:0 10px 35px #0005}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.shell{grid-template-columns:1fr;padding:12px;gap:12px}.side{height:auto;position:static;padding:11px}.brand{padding:3px 4px 10px}.group,.sidebottom{display:none}.nav{display:flex;overflow:auto;scrollbar-width:none}.nav a{white-space:nowrap;padding:9px}.nav a.active{box-shadow:inset 0 -3px var(--cyan)}.hero{grid-template-columns:1fr}.heroart{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+@media(max-width:560px){.shell{padding:9px}.top{align-items:flex-start}.topactions .chip{display:none}.hero{padding:18px}.hero h2{font-size:23px}.cards{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.panel{padding:14px}.metric{padding:12px}.metric strong{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><div class="mark">M</div><div><b>MF932 CONTROL</b><small>Hi-Net · Web companion</small></div></div>
+ <div class="group">CONTROL CENTER</div>
+ <nav class="nav">
+  <a class="active" href="#dashboard" data-page="dashboard"><span class="sym">⌂</span>Dashboard</a>
+  <a href="#network" data-page="network"><span class="sym">⌁</span>Network</a>
+  <a href="#wifi" data-page="wifi"><span class="sym">◉</span>WiFi</a>
+  <a href="#devices" data-page="devices"><span class="sym">▣</span>Devices</a>
+  <a href="#security" data-page="security"><span class="sym">◇</span>Security</a>
+  <a href="#system" data-page="system"><span class="sym">⚙</span>System</a>
+ </nav>
+ <div class="sidebottom">MF932 · Local dashboard<br>Control actions open the original modem interface.</div>
+</aside>
+<main>
+<header class="top"><div><div class="kicker">HI-NET / MF932 4G LTE</div><h1 id="title">Dashboard</h1></div><div class="topactions"><span class="chip">● Companion mode</span><a class="button primary" href="http://192.168.0.1/#home" target="_blank" rel="noopener">Open modem ↗</a></div></header>
+
+<section class="page active" id="dashboard">
+ <div class="panel hero"><div><div class="kicker">WELCOME BACK</div><h2>Your network.<br>Your control.</h2><p>One clean place to reach the MF932 settings you discovered: network selection, APN, WiFi, connected devices, firewall and router configuration.</p><div class="actions"><a class="button primary" href="http://192.168.0.1/#home" target="_blank" rel="noopener">Open live modem ↗</a><a class="button" href="#network" data-page="network">Network settings</a></div></div><div class="heroart"><div class="mifi"><div class="screen">4G LTE<br>HI-NET</div></div></div></div>
+ <div class="grid">
+  <div class="panel metric"><div class="metrichead">Network type <span class="metricicon">⌁</span></div><strong>MF932 4G</strong><small>Model identified from your screenshots</small></div>
+  <div class="panel metric"><div class="metrichead">Connected clients <span class="metricicon">▣</span></div><strong>Live data</strong><small>Open Home for current device list</small></div>
+  <div class="panel metric"><div class="metrichead">Signal / operator <span class="metricicon">◉</span></div><strong>On modem</strong><small>Not read by this companion page</small></div>
+  <div class="panel metric"><div class="metrichead">Battery / data <span class="metricicon">▰</span></div><strong>On modem</strong><small>Requires firmware interface access</small></div>
+ </div>
+ <div class="section"><h3>Quick access</h3><span>Open actual firmware page</span></div>
+ <div class="cols"><div class="panel"><h3>Modem shortcuts</h3><div class="muted">Links use the menu addresses observed in your screenshots.</div><div class="quick">
+  <a href="http://192.168.0.1/#net_sel" target="_blank" rel="noopener"><span><b>Network Selection</b><small>Automatic / Manual · 4G Only</small></span><b class="arrow">↗</b></a>
+  <a href="http://192.168.0.1/#apn_se" target="_blank" rel="noopener"><span><b>APN Profiles</b><small>Profile, APN, MCC/MNC, authentication</small></span><b class="arrow">↗</b></a>
+  <a href="http://192.168.0.1/#wifi" target="_blank" rel="noopener"><span><b>WiFi Basic Settings</b><small>SSID, passphrase, band and clients limit</small></span><b class="arrow">↗</b></a>
+  <a href="http://192.168.0.1/#home" target="_blank" rel="noopener"><span><b>Connected Devices</b><small>Host name, MAC and IP address</small></span><b class="arrow">↗</b></a>
+ </div></div>
+ <div class="panel"><h3>Firmware capabilities found</h3><div class="rowline"><span>Network</span><b>Auto / Manual / 4G</b></div><div class="rowline"><span>WiFi security</span><b>WPA2-PSK (AES)</b></div><div class="rowline"><span>WiFi band</span><b>2.4 / 5 GHz option</b></div><div class="rowline"><span>LAN / DHCP</span><b>Configurable</b></div><div class="rowline"><span>Firewall</span><b>Filter / Mapping / DMZ</b></div><div class="rowline"><span>Device tools</span><b>Account / PIN / Reset</b></div></div></div>
+ <div class="notice info">Dashboard pendamping ini tidak menampilkan angka sinyal, baterai, kecepatan, atau kuota palsu. Untuk data aktual dan menyimpan perubahan, gunakan panel firmware MF932 melalui tombol di atas.</div>
+</section>
+
+<section class="page" id="network">
+ <div class="cards">
+  <div class="panel item"><div class="itemhead"><div class="itemicon">⌁</div><div><h3>Network Selection</h3><p>Automatic, Manual, 4G Only</p></div></div><div class="rowline"><span>Automatic</span><b>Auto search</b></div><div class="rowline"><span>Manual</span><b>Manual search</b></div><div class="rowline"><span>Preferred mode</span><b>4G Only option</b></div><a class="button primary" href="http://192.168.0.1/#net_sel" target="_blank" rel="noopener">Open setting ↗</a></div>
+  <div class="panel item"><div class="itemhead"><div class="itemicon">◉</div><div><h3>APN Manager</h3><p>Manage carrier connection profile</p></div></div><div class="rowline"><span>Profile</span><b>Current profile shown in modem</b></div><div class="rowline"><span>Authentication</span><b>NONE / other options</b></div><div class="rowline"><span>Connect mode</span><b>IPv4 option observed</b></div><a class="button primary" href="http://192.168.0.1/#apn_se" target="_blank" rel="noopener">Open APN ↗</a></div>
+  <div class="panel item"><div class="itemhead"><div class="itemicon">⇄</div><div><h3>Dial-up Settings</h3><p>WAN connection behavior</p></div></div><div class="rowline"><span>Mode</span><b>Automatic / Manual</b></div><a class="button" href="http://192.168.0.1/#setting" target="_blank" rel="noopener">Open dial-up ↗</a></div>
+  <div class="panel item"><div class="itemhead"><div class="itemicon">⌖</div><div><h3>Operator & signal</h3><p>Check current network on firmware</p></div></div><div class="empty">Live operator and signal values are not exposed to this page.</div><a class="button" href="http://192.168.0.1/#home" target="_blank" rel="noopener">View modem status ↗</a></div>
+ </div>
+</section>
+
+<section class="page" id="wifi">
+ <div class="cards">
+  <div class="panel item"><div class="itemhead"><div class="itemicon">◉</div><div><h3>WiFi Basic Settings</h3><p>Wireless network profile</p></div></div><div class="rowline"><span>SSID</span><b>Editable in modem</b></div><div class="rowline"><span>Broadcast</span><b>Enable / Disable</b></div><div class="rowline"><span>Security</span><b>WPA2-PSK (AES)</b></div><div class="rowline"><span>Band</span><b>2.4 / 5 GHz option</b></div><div class="rowline"><span>Max stations</span><b>Selectable limit</b></div><a class="button primary" href="http://192.168.0.1/#wifi" target="_blank" rel="noopener">Open WiFi settings ↗</a></div>
+  <div class="panel item"><div class="itemhead"><div class="itemicon">⌁</div><div><h3>WPS</h3><p>WiFi Protected Setup</p></div></div><div class="empty">WPS submenu exists. Its exact options have not yet been inspected.</div><a class="button" href="http://192.168.0.1/#wifi" target="_blank" rel="noopener">Open WiFi menu ↗</a></div>
+ </div>
+</section>
+
+<section class="page" id="devices">
+ <div class="cards">
+  <div class="panel item"><div class="itemhead"><div class="itemicon">▣</div><div><h3>Connected clients</h3><p>Home page device table</p></div></div><div class="rowline"><span>Available fields</span><b>Host / MAC / IP</b></div><div class="empty">The live client list is available from the modem Home page.</div><a class="button primary" href="http://192.168.0.1/#home" target="_blank" rel="noopener">View connected devices ↗</a></div>
+  <div class="panel item"><div class="itemhead"><div class="itemicon">▤</div><div><h3>SD Card</h3><p>Storage management</p></div></div><div class="empty">Open the modem interface to inspect SD card functions.</div><a class="button" href="http://192.168.0.1/#home" target="_blank" rel="noopener">Open modem ↗</a></div>
+ </div>
+</section>
+
+<section class="page" id="security">
+ <div class="cards">
+  <div class="panel item"><div class="itemhead"><div class="itemicon">⌑</div><div><h3>Firewall</h3><p>Port filtering, port mapping and DMZ</p></div></div><div class="rowline"><span>MAC / IP / Port filtering</span><b>Enable / Disable</b></div><div class="rowline"><span>Port Mapping</span><b>Menu available</b></div><div class="rowline"><span>DMZ</span><b>Menu available</b></div><a class="button primary" href="http://192.168.0.1/#firewall" target="_blank" rel="noopener">Open firewall ↗</a></div>
+  <div class="panel item"><div class="itemhead"><div class="itemicon">⌂</div><div><h3>Router / DHCP</h3><p>LAN address and IP pool</p></div></div><div class="rowline"><span>Router IP</span><b>192.168.0.1</b></div><div class="rowline"><span>Subnet</span><b>255.255.255.0</b></div><div class="rowline"><span>DHCP</span><b>Enable / Disable</b></div><a class="button" href="http://192.168.0.1/#router_" target="_blank" rel="noopener">Open router settings ↗</a></div>
+ </div>
+ <div class="notice">Port mapping, DMZ and DHCP changes can expose devices or interrupt connectivity. Only change values you understand.</div>
+</section>
+
+<section class="page" id="system">
+ <div class="cards">
+  <div class="panel item"><div class="itemhead"><div class="itemicon">♙</div><div><h3>Account Management</h3><p>Admin username and password</p></div></div><a class="button primary" href="http://192.168.0.1/#device_" target="_blank" rel="noopener">Open device settings ↗</a></div>
+  <div class="panel item"><div class="itemhead"><div class="itemicon">▣</div><div><h3>SIM PIN / Device</h3><p>PIN management and device information</p></div></div><a class="button" href="http://192.168.0.1/#device_" target="_blank" rel="noopener">Open device settings ↗</a></div>
+  <div class="panel item"><div class="itemhead"><div class="itemicon">↻</div><div><h3>Restart / Reset</h3><p>Device maintenance actions</p></div></div><div class="notice">Reset can erase configuration. Restart or reset only in the original modem interface after checking the consequences.</div><a class="button warn" href="http://192.168.0.1/#device_" target="_blank" rel="noopener">Open maintenance ↗</a></div>
+  <div class="panel item"><div class="itemhead"><div class="itemicon">⇧</div><div><h3>Firmware Update</h3><p>Local firmware file upload</p></div></div><div class="notice">Use only a verified firmware file for the exact MF932 hardware revision. An incorrect image may brick the modem.</div><a class="button warn" href="http://192.168.0.1/#update" target="_blank" rel="noopener">Open update page ↗</a></div>
+ </div>
+</section>
+<div class="foot">MF932 Control Center V2 · Companion interface · No credentials stored</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const names={dashboard:'Dashboard',network:'Network & APN',wifi:'WiFi Manager',devices:'Connected Devices',security:'Security & Router',system:'System & Maintenance'};
+function show(id){if(!names[id])id='dashboard';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));document.getElementById('title').textContent=names[id];history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.page)}));
+if(location.hash && names[location.hash.slice(1)])show(location.hash.slice(1));
+</script>
+</body></html>
