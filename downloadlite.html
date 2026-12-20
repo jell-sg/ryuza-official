@@ -668,6 +668,122 @@ header p{
 }
 </style>
 
+
+<style id="ryuza-top3-fire-rank">
+/* Special flame-lit outline for the three most-downloaded skin cards */
+.card.top-rank{
+  position:relative;
+  isolation:isolate;
+  border-color:transparent !important;
+  background:linear-gradient(160deg,#172238,#101726) padding-box;
+  box-shadow:0 8px 24px #0005,0 0 13px var(--rank-glow),0 0 28px var(--rank-glow-soft);
+  animation:rankFirePulse 2.8s ease-in-out infinite;
+}
+.card.top-rank::before{
+  content:"";
+  position:absolute;
+  z-index:5;
+  inset:0;
+  padding:2px;
+  border-radius:inherit;
+  pointer-events:none;
+  background:
+    conic-gradient(from var(--fire-angle,0deg),
+      transparent 0deg,
+      var(--rank-hot) 45deg,
+      var(--rank-flame) 92deg,
+      transparent 138deg,
+      var(--rank-hot) 205deg,
+      var(--rank-flame) 255deg,
+      transparent 310deg,
+      var(--rank-hot) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  animation:rankFireRotate 5s linear infinite;
+}
+.card.top-rank::after{
+  content:"";
+  position:absolute;
+  z-index:4;
+  inset:2px;
+  border-radius:11px;
+  pointer-events:none;
+  opacity:.55;
+  background:
+    radial-gradient(ellipse at 12% 0%,var(--rank-flame-soft),transparent 38%),
+    radial-gradient(ellipse at 88% 100%,var(--rank-glow-soft),transparent 42%);
+  mix-blend-mode:screen;
+  animation:rankFireFlicker 1.8s ease-in-out infinite alternate;
+}
+.card.top-rank .cover,
+.card.top-rank .info{
+  position:relative;
+  z-index:1;
+}
+.rank-fire-badge{
+  position:absolute;
+  z-index:7;
+  top:10px;
+  right:10px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:6px 10px;
+  border:1px solid rgba(255,255,255,.38);
+  border-radius:999px;
+  color:#fff;
+  font-size:10px;
+  line-height:1;
+  font-weight:950;
+  letter-spacing:1px;
+  background:linear-gradient(135deg,var(--rank-badge-a),var(--rank-badge-b));
+  box-shadow:0 3px 13px var(--rank-glow),inset 0 1px 0 rgba(255,255,255,.28);
+  text-shadow:0 1px 4px #0008;
+}
+.rank-fire-badge::before{content:"♛";font-size:12px}
+.card.rank-1{
+  --rank-hot:#fff0a6;
+  --rank-flame:#ff9d27;
+  --rank-glow:rgba(255,150,35,.45);
+  --rank-glow-soft:rgba(255,100,20,.2);
+  --rank-flame-soft:rgba(255,166,44,.24);
+  --rank-badge-a:#ffd66b;
+  --rank-badge-b:#c75b12;
+}
+.card.rank-2{
+  --rank-hot:#e9f5ff;
+  --rank-flame:#64baff;
+  --rank-glow:rgba(76,169,255,.42);
+  --rank-glow-soft:rgba(35,119,255,.2);
+  --rank-flame-soft:rgba(91,183,255,.22);
+  --rank-badge-a:#8ed5ff;
+  --rank-badge-b:#2866c5;
+}
+.card.rank-3{
+  --rank-hot:#ffe1c5;
+  --rank-flame:#ff784b;
+  --rank-glow:rgba(255,104,65,.4);
+  --rank-glow-soft:rgba(255,73,55,.18);
+  --rank-flame-soft:rgba(255,115,73,.2);
+  --rank-badge-a:#ffb17f;
+  --rank-badge-b:#b84232;
+}
+@keyframes rankFireRotate{to{--fire-angle:360deg}}
+@property --fire-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rankFirePulse{
+  0%,100%{box-shadow:0 8px 24px #0005,0 0 10px var(--rank-glow),0 0 22px var(--rank-glow-soft)}
+  50%{box-shadow:0 10px 26px #0006,0 0 18px var(--rank-glow),0 0 34px var(--rank-glow-soft)}
+}
+@keyframes rankFireFlicker{from{opacity:.3}to{opacity:.72}}
+@media(hover:hover){
+ .card.top-rank:hover{transform:translateY(-3px);filter:brightness(1.07)}
+}
+@media(prefers-reduced-motion:reduce){
+ .card.top-rank,.card.top-rank::before,.card.top-rank::after{animation:none !important}
+}
+</style>
+
 </head>
 <body>
 <div id="downloadActivityToast" role="status" aria-live="polite">
@@ -8959,7 +9075,11 @@ function render(){
   const option=s.options[selected];
   const available=!!(option&&option.url);
   const favorite=favoriteSkins.has(s.id);
-  return `<article class="card" data-skin-id="${escapeAttr(s.id)}">
+  const rankPosition=ranked.findIndex(item=>String(item.id)===String(s.id))+1;
+  const topRankClass=rankPosition<=3?` top-rank rank-${rankPosition}`:'';
+  const rankBadge=rankPosition<=3?`<span class="rank-fire-badge rank-badge-${rankPosition}">TOP ${rankPosition}</span>`:'';
+  return `<article class="card${topRankClass}" data-rank="${rankPosition}" data-skin-id="${escapeAttr(s.id)}">
+   ${rankBadge}
    <div class="cover"><img src="${escapeAttr(s.image)}" alt="${escapeAttr(s.title)}" loading="lazy" onerror="this.style.display='none'"></div>
    <div class="info"><div class="name">${escapeHtml(s.title)}</div>
    <div class="skin-stat" style="font-size:10px;color:#9eabc2;margin:-5px 0 9px">↓ ${Number(skinStats[s.id]?.downloads)||0} download · ${Number(skinStats[s.id]?.clicks)||0} klik</div>
