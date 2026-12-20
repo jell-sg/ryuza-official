@@ -360,9 +360,27 @@ try {
   console.warn('Firebase ranking belum aktif:', error);
 }
 function addSkinStat(skinId, field) {
-  if (!ryuzaDb || !skinId) return;
-  ryuzaDb.ref(`skinStats/${skinId}/${field}`).transaction(value => (Number(value) || 0) + 1)
-    .catch(error => console.warn('Statistik tidak tersimpan:', error));
+  // Hanya izinkan field statistik yang memang digunakan halaman.
+  if (!ryuzaDb || !skinId || !['clicks', 'downloads'].includes(field)) return;
+  // ID skin dipakai sebagai child key Firebase; tolak karakter terlarang.
+  if (/[.#$\/\[\]]/.test(String(skinId))) {
+    console.warn('ID skin tidak valid untuk Firebase:', skinId);
+    return;
+  }
+  const statRef = ryuzaDb.ref('skinStats').child(String(skinId)).child(field);
+  statRef.transaction(
+    current => (Number.isFinite(Number(current)) ? Number(current) : 0) + 1,
+    (error, committed, snapshot) => {
+      if (error) {
+        console.error(`Gagal menyimpan ${field} untuk ${skinId}:`, error);
+      } else if (!committed) {
+        console.warn(`Update ${field} dibatalkan untuk ${skinId}.`);
+      } else {
+        console.debug(`Statistik ${field} ${skinId}:`, snapshot.val());
+      }
+    },
+    false
+  );
 }
 
 const skins=[
