@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1020">
-<title>Ryuza Official • Admin v2.5.5 Flicker Fix</title>
+<title>Ryuza Official • Admin v2.5.5 Device Tabs</title>
 <style>
 :root{color-scheme:dark;--bg:#070b16;--surface:#10182a;--surface-2:#151f35;--surface-3:#1b2944;--line:#263653;--line-soft:#1d2a43;--text:#f4f6ff;--muted:#93a3c2;--muted-2:#7183a5;--violet:#9474ff;--violet-2:#6d50d8;--cyan:#60d5e8;--green:#57d6a4;--red:#ff8198;--amber:#f3c66e;--shadow:0 24px 70px #0005}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% -5%,#35246e55,transparent 34%),radial-gradient(ellipse at 100% 0%,#16476344,transparent 32%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
@@ -19,7 +19,9 @@ button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1440px,
 @media(max-width:480px){.grid,.itemgrid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.statbox strong{font-size:23px}.device-meta{grid-template-columns:1fr}.live-user{align-items:flex-start}.live-time{white-space:normal}.brand h1{font-size:13px}.brand p{font-size:8px}.logo{width:40px;height:40px;border-radius:13px}.top{align-items:flex-start}.page-actions{width:100%}.page-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-/* Device Intelligence: airy cards, calm status colors, responsive detail disclosure. */
+/* Device Intelligence: stable DOM updates; no card flashing or entrance animation. */
+#deviceList .device-intel-card,#deviceList .device-intel-card *{animation:none!important;transition:none!important;will-change:auto!important}
+#deviceList .device-intel-card[hidden],[data-device-empty][hidden],[data-error-view][hidden]{display:none!important}
 .device-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 17px}
 .device-kpi{display:flex;align-items:center;gap:13px;padding:17px 18px;border-radius:17px;background:linear-gradient(145deg,#17243b,#101a2d);border:1px solid #2a3b59;min-width:0;box-shadow:0 10px 30px #0002;transition:transform .2s,border-color .2s}
 .device-kpi:hover{transform:translateY(-2px);border-color:#52688d}
@@ -34,6 +36,17 @@ button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1440px,
 @media(max-width:1080px){.device-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.device-intel-list{grid-template-columns:1fr}}
 @media(max-width:760px){.device-panel{padding:16px}.device-panel-head{align-items:flex-start}.device-toolbar{grid-template-columns:1fr}.device-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.device-kpi-grid{gap:8px}.device-kpi{padding:12px;gap:9px}.device-kpi-icon{width:33px;height:33px}.device-kpi strong{font-size:21px}.device-kpi small{font-size:7px}.device-quick-grid{grid-template-columns:1fr 1fr}.device-details-grid{grid-template-columns:1fr 1fr}.device-health{font-size:7px;padding:6px 7px}.device-intel-card{padding:13px}.device-name{font-size:12px}}
+
+
+/* Device category tabs: compact, readable and stable between realtime snapshots. */
+.device-status-tabs{display:flex;align-items:center;gap:9px;margin:17px 0 12px;padding:5px;border:1px solid #263653;border-radius:15px;background:#0a1324;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.device-status-tab{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 15px;border:1px solid transparent;border-radius:11px;background:transparent;color:#9aabc8;font:inherit;font-size:11px;font-weight:850;white-space:nowrap;flex:1;min-width:max-content;transition:background-color .15s,border-color .15s,color .15s}
+.device-status-tab b{display:inline-grid;place-items:center;min-width:23px;height:22px;padding:0 6px;border-radius:7px;background:#1a2942;color:#dce6fa;font-size:10px;font-variant-numeric:tabular-nums}
+.device-status-tab .tab-dot{width:7px;height:7px;border-radius:50%;background:#8294b4;flex:none}
+.device-status-tab.online .tab-dot{background:#57d6a4}.device-status-tab.offline .tab-dot{background:#91a1ba}.device-status-tab.error .tab-dot{background:#ff8198}.device-status-tab.recovery .tab-dot{background:#f3c66e}
+.device-status-tab.online.is-active{color:#b5f3d8;background:#12362e;border-color:#285b4c}.device-status-tab.offline.is-active{color:#e0e7f3;background:#263348;border-color:#3d506c}.device-status-tab.error.is-active{color:#ffc3cf;background:#432332;border-color:#764057}.device-status-tab.recovery.is-active{color:#ffe4ad;background:#40331e;border-color:#70572c}
+.device-status-tab:focus-visible{outline:2px solid #a999ff;outline-offset:2px}.device-status-tab:active{filter:brightness(1.08)}
+@media(max-width:620px){.device-status-tabs{gap:5px}.device-status-tab{padding:0 11px;min-height:40px;font-size:10px;flex:0 0 auto}.device-toolbar{grid-template-columns:minmax(0,1fr)}}
 
 </style>
 </head>
@@ -89,8 +102,14 @@ button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1440px,
  <article class="device-kpi"><span class="device-kpi-icon offline">◌</span><div><small>OFFLINE</small><strong id="deviceOfflineCount">0</strong><span>Tidak mengirim heartbeat</span></div></article>
 </div>
 <section class="panel device-panel"><div class="device-panel-head"><div><h3>Daftar perangkat</h3><p class="sub">Pilih perangkat untuk melihat spesifikasi dan detail error terakhir.</p></div><button class="btn secondary smallbtn" id="deviceRefreshBtn" type="button">↻ SEGARKAN</button></div>
- <div class="device-toolbar"><label class="device-search"><span>⌕</span><input id="deviceSearch" type="search" placeholder="Cari nama HP, pemilik, model, atau versi APK…"></label><select id="deviceFilter" class="device-select" aria-label="Filter kondisi perangkat"><option value="all">Semua kondisi</option><option value="error">Ada error</option><option value="healthy">Sehat</option><option value="offline">Offline</option><option value="attention">Perlu perhatian</option></select></div>
- <div class="device-result-meta"><span id="deviceResultCount">Menyiapkan daftar perangkat…</span><span>Data terbaru dari Firebase</span></div>
+ <nav class="device-status-tabs" id="deviceStatusTabs" aria-label="Filter status perangkat">
+  <button class="device-status-tab is-active online" type="button" data-device-tab="online" aria-pressed="true"><span class="tab-dot"></span><span>Online</span><b id="deviceTabOnlineCount">0</b></button>
+  <button class="device-status-tab offline" type="button" data-device-tab="offline" aria-pressed="false"><span class="tab-dot"></span><span>Offline</span><b id="deviceTabOfflineCount">0</b></button>
+  <button class="device-status-tab error" type="button" data-device-tab="error" aria-pressed="false"><span class="tab-dot"></span><span>Error</span><b id="deviceTabErrorCount">0</b></button>
+  <button class="device-status-tab recovery" type="button" data-device-tab="recovery" aria-pressed="false"><span class="tab-dot"></span><span>Pemulihan</span><b id="deviceTabRecoveryCount">0</b></button>
+ </nav>
+ <div class="device-toolbar"><label class="device-search"><span>⌕</span><input id="deviceSearch" type="search" placeholder="Cari nama HP, pemilik, model, atau versi APK…"></label></div>
+ <div class="device-result-meta"><span id="deviceResultCount">Menyiapkan daftar perangkat…</span><span id="deviceTabHint">Perangkat yang online dan tidak sedang error</span></div>
  <div class="device-intel-list" id="deviceList"><div class="empty">Memuat informasi perangkat…</div></div>
 </section>
 </section>
@@ -146,7 +165,7 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app), db=getDatabase(app);
 const creatorApp=initializeApp(firebaseConfig,"ryuzaLicenseCreator");
 const creatorAuth=getAuth(creatorApp);
-const $=id=>document.getElementById(id);let records=[],createdKey="",adminUid="",deviceRows=[],presenceData={},presenceUnsubscribe=null,licensesUnsubscribe=null,liveStatsTimer=null,presenceLoadError=false,presenceErrorText="",serverTimeOffset=0,serverOffsetUnsubscribe=null,notificationsUnsubscribe=null,adminNotifications={},installEventsUnsubscribe=null,installEventsData={},installEventsFirstSnapshot=true,knownInstallEventIds=new Set();
+const $=id=>document.getElementById(id);let records=[],createdKey="",adminUid="",deviceRows=[],activeDeviceTab="online",presenceData={},presenceUnsubscribe=null,licensesUnsubscribe=null,liveStatsTimer=null,presenceLoadError=false,presenceErrorText="",serverTimeOffset=0,serverOffsetUnsubscribe=null,notificationsUnsubscribe=null,adminNotifications={},installEventsUnsubscribe=null,installEventsData={},installEventsFirstSnapshot=true,knownInstallEventIds=new Set();
 function showMsg(id,text,type=""){const el=$(id);el.textContent=text;el.className=`msg show ${type}`}
 function hideMsg(id){$(id).className="msg"}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
@@ -201,79 +220,97 @@ function deviceState(d){
  if(d.shizukuStatus==='active'&&d.extractorStatus==='ready')return{key:'healthy',label:'SEHAT',currentError:false};
  return{key:'unknown',label:'DATA TERBATAS',currentError:false};
 }
-function detailCell(label,value,wide=false){return `<div class="device-detail-cell ${wide?'device-detail-wide':''}"><small>${esc(label)}</small><strong>${esc(value===undefined||value===null||value===''?'Belum tersedia':String(value))}</strong></div>`}
+function deviceBucket(d){
+ // Each device belongs to exactly one tab: offline takes precedence, then active error,
+ // then recovery, with all remaining connected devices shown under Online.
+ if(!d.isOnline)return 'offline';
+ const state=deviceState(d);
+ if(state.currentError)return 'error';
+ if(state.key==='attention'||['recovering','checking'].includes(String(d.extractorStatus||''))||d.shizukuStatus==='recovering')return 'recovery';
+ return 'online';
+}
+function detailCell(label,value,wide=false,field=''){ return `<div class="device-detail-cell ${wide?'device-detail-wide':''}"><small>${esc(label)}</small><strong ${field?`data-detail="${esc(field)}"`:''}>${esc(value===undefined||value===null||value===''?'Belum tersedia':String(value))}</strong></div>`}
+function deviceDisplay(value,fallback='Belum tersedia'){return value===undefined||value===null||value===''?fallback:String(value)}
+function setTextIfChanged(el,value){if(!el)return;const next=String(value??'');if(el.textContent!==next)el.textContent=next}
+function patchDeviceCard(card,d){
+ const state=deviceState(d),name=d.deviceName||[d.brand,d.model].filter(Boolean).join(' ')||'Nama perangkat belum tersedia';
+ const shizukuLabel={active:'Aktif',inactive:'Tidak aktif',permission_denied:'Izin ditolak',unknown:'Belum diketahui'}[d.shizukuStatus]||d.shizukuStatus;
+ const extractorLabel={ready:'Siap',extracting:'Sedang memasang',checking:'Memeriksa',recovering:'Pemulihan',error:'Error',offline:'Terputus',unknown:'Belum diketahui'}[d.extractorStatus]||d.extractorStatus;
+ const ram=`${bytesMb(d.ramAvailableMb)} tersedia / ${bytesMb(d.ramTotalMb)}`;
+ const storage=`${bytesMb(d.storageFreeMb)} kosong / ${bytesMb(d.storageTotalMb)}`;
+ const screen=d.screenWidthPx&&d.screenHeightPx?`${d.screenWidthPx} × ${d.screenHeightPx}px${d.refreshRateHz?` · ${d.refreshRateHz} Hz`:''}`:'Belum tersedia';
+ const battery=d.batteryPercent===null?'Belum tersedia':`${Math.max(0,Math.min(100,d.batteryPercent))}% · ${d.batteryStatus}${d.batteryTemperatureC!==undefined&&d.batteryTemperatureC!==null?` · ${Number(d.batteryTemperatureC).toFixed(1)}°C`:''}`;
+ const values={
+  soc:[d.socManufacturer,d.socModel].filter(Boolean).join(' ')||d.hardware,
+  cpu:`${d.cpuCores||'—'} core · ${d.cpuAbi||'ABI tidak tersedia'}`,ram,storage,screen,
+  density:d.densityDpi?`${d.densityDpi} DPI`:'Belum tersedia',codename:`${d.deviceCodename||'—'} / ${d.product||'—'}`,
+  hardware:d.hardware,android:`${d.androidVersion||'—'} / ${d.androidSdk||'—'}`,patch:d.securityPatch,
+  battery,apkversion:`${d.appVersion||'—'} · Code ${d.appVersionCode||'—'}`,shizuku:shizukuLabel,extractor:extractorLabel,
+  stage:d.diagnosticStage,diagnostic:d.diagnosticMessage,errorcount:`${d.errorCount} error`,duration:d.lastExtractDurationMs?`${(d.lastExtractDurationMs/1000).toFixed(1)} detik`:'Belum ada data',
+  license:d.licenseState,info:d.infoReceived?'Lengkap / pernah diterima':'Belum diterima',uid:`…${d.uid.slice(-8)}`,session:`…${d.sessionId.slice(-8)}`
+ };
+ setTextIfChanged(card.querySelector('[data-field="name"]'),name);
+ setTextIfChanged(card.querySelector('[data-field="owner"]'),`${d.label} · Serial •••• ${d.keyLast4} · ${d.appVersion}`);
+ const health=card.querySelector('[data-field="health"]');if(health){health.className=`device-health ${state.key}`;setTextIfChanged(health,state.label)}
+ setTextIfChanged(card.querySelector('[data-field="shizuku-quick"]'),shizukuLabel);
+ setTextIfChanged(card.querySelector('[data-field="extractor-quick"]'),extractorLabel);
+ setTextIfChanged(card.querySelector('[data-field="android-quick"]'),`${d.androidVersion||'—'} · ${d.androidSdk||'—'}`);
+ const errorView=card.querySelector('[data-error-view="alert"]'),unknownView=card.querySelector('[data-error-view="unknown"]'),noneView=card.querySelector('[data-error-view="none"]');
+ if(d.lastErrorMessage){if(errorView){errorView.hidden=false;errorView.className=state.currentError?'device-alert':'device-recovered';setTextIfChanged(errorView.querySelector('[data-field="error-title"]'),d.lastErrorTitle||'Error terakhir');setTextIfChanged(errorView.querySelector('[data-field="error-message"]'),d.lastErrorMessage);setTextIfChanged(errorView.querySelector('[data-field="error-meta"]'),`${d.lastErrorAtMs?fmt(d.lastErrorAtMs):'Waktu error tidak tersedia'} · ${d.errorCount} error tercatat`)}if(unknownView)unknownView.hidden=true;if(noneView)noneView.hidden=true}
+ else if(d.extractorStatus==='unknown'){if(errorView)errorView.hidden=true;if(unknownView)unknownView.hidden=false;if(noneView)noneView.hidden=true}
+ else{if(errorView)errorView.hidden=true;if(unknownView)unknownView.hidden=true;if(noneView)noneView.hidden=false}
+ setTextIfChanged(card.querySelector('[data-field="online-state"]'),d.isOnline?'Aktif sekarang':'Offline');const dot=card.querySelector('[data-field="online-dot"]');if(dot)dot.hidden=!d.isOnline;
+ card.querySelectorAll('[data-field="last-seen"]').forEach(el=>setTextIfChanged(el,fmt(d.lastSeen)));
+ Object.entries(values).forEach(([key,value])=>setTextIfChanged(card.querySelector(`[data-detail="${key}"]`),deviceDisplay(value)));
+}
+function createDeviceCard(d){
+ const state=deviceState(d),name=d.deviceName||[d.brand,d.model].filter(Boolean).join(' ')||'Nama perangkat belum tersedia';
+ const battery=d.batteryPercent===null?'Belum tersedia':`${Math.max(0,Math.min(100,d.batteryPercent))}% · ${d.batteryStatus}${d.batteryTemperatureC!==undefined&&d.batteryTemperatureC!==null?` · ${Number(d.batteryTemperatureC).toFixed(1)}°C`:''}`;
+ const shizukuLabel={active:'Aktif',inactive:'Tidak aktif',permission_denied:'Izin ditolak',unknown:'Belum diketahui'}[d.shizukuStatus]||d.shizukuStatus;
+ const extractorLabel={ready:'Siap',extracting:'Sedang memasang',checking:'Memeriksa',recovering:'Pemulihan',error:'Error',offline:'Terputus',unknown:'Belum diketahui'}[d.extractorStatus]||d.extractorStatus;
+ const html=`<article class="device-intel-card" data-device-key="${esc(`${d.uid}::${d.sessionId}`)}"><div class="device-intel-head"><div class="device-avatar">▣</div><div class="device-main"><div class="device-name" data-field="name">${esc(name)}</div><div class="device-owner"><span data-field="owner">${esc(`${d.label} · Serial •••• ${d.keyLast4} · ${d.appVersion}`)}</span><br>Terakhir aktif <span data-field="last-seen">${esc(fmt(d.lastSeen))}</span></div></div><span class="device-health ${state.key}" data-field="health">${state.label}</span></div>
+ <div class="device-quick-grid"><div class="device-quick"><small>SHIZUKU</small><strong data-field="shizuku-quick"></strong></div><div class="device-quick"><small>EXTRACTOR</small><strong data-field="extractor-quick"></strong></div><div class="device-quick"><small>ANDROID</small><strong data-field="android-quick"></strong></div></div>
+ <div data-error-view="alert" class="device-alert" hidden><span class="device-alert-icon">!</span><div><b data-field="error-title"></b><br><span data-field="error-message"></span><br><small data-field="error-meta"></small></div></div><div data-error-view="unknown" class="device-recovered" hidden>Data diagnostik belum dikirim. Perangkat perlu membuka APK v2.5.5 atau lebih baru.</div><div data-error-view="none" class="device-noerror" hidden>✓ Tidak ada error aktif yang dilaporkan oleh APK ini.</div>
+ <div class="device-card-footer"><span><span class="live-dot" data-field="online-dot" hidden></span><span data-field="online-state"></span></span><span>Terlihat <span data-field="last-seen">${esc(fmt(d.lastSeen))}</span></span></div>
+ <details class="device-details"><summary>LIHAT SPESIFIKASI & DIAGNOSTIK LENGKAP</summary><div class="device-details-grid">
+ ${detailCell('CHIPSET / SOC',[d.socManufacturer,d.socModel].filter(Boolean).join(' ')||d.hardware,false,'soc')}${detailCell('CPU / ABI',`${d.cpuCores||'—'} core · ${d.cpuAbi||'ABI tidak tersedia'}`,false,'cpu')}
+ ${detailCell('RAM',`${bytesMb(d.ramAvailableMb)} tersedia / ${bytesMb(d.ramTotalMb)}`,false,'ram')}${detailCell('PENYIMPANAN',`${bytesMb(d.storageFreeMb)} kosong / ${bytesMb(d.storageTotalMb)}`,false,'storage')}${detailCell('LAYAR',d.screenWidthPx&&d.screenHeightPx?`${d.screenWidthPx} × ${d.screenHeightPx}px${d.refreshRateHz?` · ${d.refreshRateHz} Hz`:''}`:'Belum tersedia',false,'screen')}${detailCell('DENSITY',d.densityDpi?`${d.densityDpi} DPI`:'Belum tersedia',false,'density')}
+ ${detailCell('CODENAME / PRODUCT',`${d.deviceCodename||'—'} / ${d.product||'—'}`,false,'codename')}${detailCell('HARDWARE',d.hardware,false,'hardware')}
+ ${detailCell('ANDROID / API',`${d.androidVersion||'—'} / ${d.androidSdk||'—'}`,false,'android')}${detailCell('SECURITY PATCH',d.securityPatch,false,'patch')}
+ ${detailCell('BATERAI',battery,false,'battery')}${detailCell('VERSI APK',`${d.appVersion||'—'} · Code ${d.appVersionCode||'—'}`,false,'apkversion')}
+ ${detailCell('STATUS SHIZUKU',shizukuLabel,false,'shizuku')}${detailCell('STATUS EXTRACTOR',extractorLabel,false,'extractor')}
+ ${detailCell('TAHAP TERAKHIR',d.diagnosticStage,false,'stage')}${detailCell('PESAN DIAGNOSTIK',d.diagnosticMessage,false,'diagnostic')}
+ ${detailCell('TOTAL ERROR',`${d.errorCount} error`,false,'errorcount')}${detailCell('DURASI EKSTRAK TERAKHIR',d.lastExtractDurationMs?`${(d.lastExtractDurationMs/1000).toFixed(1)} detik`:'Belum ada data',false,'duration')}
+ ${detailCell('STATUS LISENSI',d.licenseState,false,'license')}${detailCell('DEVICE INFO VERSION',d.infoReceived?'Lengkap / pernah diterima':'Belum diterima',false,'info')}
+ ${detailCell('UID LISENSI',`…${d.uid.slice(-8)}`,false,'uid')}${detailCell('ID SESI',`…${d.sessionId.slice(-8)}`,false,'session')}
+ </div></details></article>`;
+ const holder=document.createElement('div');holder.innerHTML=html.trim();return holder.firstElementChild;
+}
 function renderDeviceIntelligence(devices){
- const online=devices.filter(d=>d.isOnline).length,healthy=devices.filter(d=>deviceState(d).key==='healthy').length,error=devices.filter(d=>deviceState(d).currentError).length,offline=devices.filter(d=>!d.isOnline).length;
- $('deviceOnlineCount').textContent=String(online);$('deviceHealthyCount').textContent=String(healthy);$('deviceErrorCount').textContent=String(error);$('deviceOfflineCount').textContent=String(offline);
- $('deviceUpdatedStatus').textContent=`REALTIME · ${devices.length} PERANGKAT`;
- const q=($('deviceSearch')?.value||'').trim().toLowerCase(),filter=$('deviceFilter')?.value||'all';
- const filtered=devices.filter(d=>{
-  const state=deviceState(d);const hay=[d.deviceName,d.label,d.model,d.brand,d.appVersion,d.lastErrorTitle,d.lastErrorMessage].join(' ').toLowerCase();
-  if(q&&!hay.includes(q))return false;
-  if(filter==='error'&&!state.currentError)return false;
-  if(filter==='healthy'&&state.key!=='healthy')return false;
-  if(filter==='offline'&&state.key!=='offline')return false;
-  if(filter==='attention'&&state.key!=='attention')return false;
-  return true;
- });
- const container=$('deviceList');
- $('deviceResultCount').textContent=`Menampilkan ${filtered.length} dari ${devices.length} perangkat · diurutkan dari aktivitas terbaru`;
- if(!filtered.length){setHtmlIfChanged(container,devices.length?'<div class="empty">Tidak ada perangkat yang cocok dengan pencarian atau filter ini.</div>':'<div class="empty">Belum ada data perangkat dalam 7 hari terakhir. Pengguna perlu membuka APK terbaru dan login dengan serial key aktif.</div>');return}
-
- // Preserve existing device card DOM nodes. A Firebase heartbeat should update text, not
- // recreate every card (which caused flicker and collapsed the open diagnostics panel).
+ const online=devices.filter(d=>d.isOnline).length,healthy=devices.filter(d=>deviceState(d).key==='healthy').length,error=devices.filter(d=>deviceBucket(d)==='error').length,offline=devices.filter(d=>deviceBucket(d)==='offline').length;
+ const counts={online:0,offline:0,error:0,recovery:0};
+ devices.forEach(d=>{counts[deviceBucket(d)]++});
+ setTextIfChanged($('deviceOnlineCount'),online);setTextIfChanged($('deviceHealthyCount'),healthy);setTextIfChanged($('deviceErrorCount'),error);setTextIfChanged($('deviceOfflineCount'),offline);
+ setTextIfChanged($('deviceUpdatedStatus'),`REALTIME · ${devices.length} PERANGKAT`);
+ setTextIfChanged($('deviceTabOnlineCount'),counts.online);setTextIfChanged($('deviceTabOfflineCount'),counts.offline);setTextIfChanged($('deviceTabErrorCount'),counts.error);setTextIfChanged($('deviceTabRecoveryCount'),counts.recovery);
+ document.querySelectorAll('[data-device-tab]').forEach(button=>{const active=button.dataset.deviceTab===activeDeviceTab;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',active?'true':'false')});
+ const tabHints={online:'Perangkat yang terhubung dan tidak sedang error atau pemulihan.',offline:'Perangkat yang tidak mengirim heartbeat dalam 90 detik terakhir.',error:'Perangkat online yang melaporkan error aktif pada Shizuku atau extractor.',recovery:'Perangkat online yang sedang memeriksa atau memulihkan layanan extractor.'};
+ setTextIfChanged($('deviceTabHint'),tabHints[activeDeviceTab]||tabHints.online);
+ const q=($('deviceSearch')?.value||'').trim().toLowerCase();
+ const filtered=devices.filter(d=>{const hay=[d.deviceName,d.label,d.model,d.brand,d.appVersion,d.lastErrorTitle,d.lastErrorMessage,d.diagnosticMessage].join(' ').toLowerCase();if(deviceBucket(d)!==activeDeviceTab)return false;if(q&&!hay.includes(q))return false;return true});
+ const container=$('deviceList');setTextIfChanged($('deviceResultCount'),`Menampilkan ${filtered.length} perangkat · kategori ${({online:'Online',offline:'Offline',error:'Error',recovery:'Pemulihan'})[activeDeviceTab]}`);
+ // Drop the initial static loading placeholder once the first server snapshot arrives.
+ [...container.children].forEach(node=>{if(node.classList.contains('empty')&&!node.hasAttribute('data-device-empty'))node.remove()});
+ const allKeys=new Set(devices.map(d=>`${d.uid}::${d.sessionId}`));
  const existing=new Map([...container.querySelectorAll('.device-intel-card[data-device-key]')].map(card=>[card.dataset.deviceKey,card]));
- const desired=[];
- for(const d of filtered){
-  const state=deviceState(d),name=d.deviceName||[d.brand,d.model].filter(Boolean).join(' ')||'Nama perangkat belum tersedia';
-  const shizukuLabel={active:'Aktif',inactive:'Tidak aktif',permission_denied:'Izin ditolak',unknown:'Belum diketahui'}[d.shizukuStatus]||d.shizukuStatus;
-  const extractorLabel={ready:'Siap',extracting:'Sedang memasang',checking:'Memeriksa',recovering:'Pemulihan',error:'Error',offline:'Terputus',unknown:'Belum diketahui'}[d.extractorStatus]||d.extractorStatus;
-  const ram=`${bytesMb(d.ramAvailableMb)} tersedia / ${bytesMb(d.ramTotalMb)}`;
-  const storage=`${bytesMb(d.storageFreeMb)} kosong / ${bytesMb(d.storageTotalMb)}`;
-  const screen=d.screenWidthPx&&d.screenHeightPx?`${d.screenWidthPx} × ${d.screenHeightPx}px${d.refreshRateHz?` · ${d.refreshRateHz} Hz`:''}`:'Belum tersedia';
-  const battery=d.batteryPercent===null?'Belum tersedia':`${Math.max(0,Math.min(100,d.batteryPercent))}% · ${d.batteryStatus}${d.batteryTemperatureC!==undefined?` · ${Number(d.batteryTemperatureC).toFixed(1)}°C`:''}`;
-  const lastError=d.lastErrorMessage?`<div class="${state.currentError?'device-alert':'device-recovered'}"><span class="device-alert-icon">${state.currentError?'!':'↗'}</span><div><b>${esc(d.lastErrorTitle||'Error terakhir')}</b><br>${esc(d.lastErrorMessage)}<br><small>${d.lastErrorAtMs?esc(fmt(d.lastErrorAtMs)):'Waktu error tidak tersedia'} · ${d.errorCount} error tercatat</small></div></div>`:d.extractorStatus==='unknown'?`<div class="device-recovered">Data diagnostik belum dikirim. Perangkat perlu membuka APK v2.5.5 atau lebih baru.</div>`:`<div class="device-noerror">✓ Tidak ada error aktif yang dilaporkan oleh APK ini.</div>`;
-  const details=`<details class="device-details"><summary>LIHAT SPESIFIKASI & DIAGNOSTIK LENGKAP</summary><div class="device-details-grid">
-   ${detailCell('CHIPSET / SOC',[d.socManufacturer,d.socModel].filter(Boolean).join(' ')||d.hardware)}${detailCell('CPU / ABI',`${d.cpuCores||'—'} core · ${d.cpuAbi||'ABI tidak tersedia'}`)}
-   ${detailCell('RAM',ram)}${detailCell('PENYIMPANAN',storage)}${detailCell('LAYAR',screen)}${detailCell('DENSITY',d.densityDpi?`${d.densityDpi} DPI`:'Belum tersedia')}
-   ${detailCell('CODENAME / PRODUCT',`${d.deviceCodename||'—'} / ${d.product||'—'}`)}${detailCell('HARDWARE',d.hardware)}
-   ${detailCell('ANDROID / API',`${d.androidVersion||'—'} / ${d.androidSdk||'—'}`)}${detailCell('SECURITY PATCH',d.securityPatch)}
-   <div class="device-detail-cell" data-live="battery-detail"><small>BATERAI</small><strong>${esc(battery)}</strong></div>${detailCell('VERSI APK',`${d.appVersion||'—'} · Code ${d.appVersionCode||'—'}`)}
-   ${detailCell('STATUS SHIZUKU',shizukuLabel)}${detailCell('STATUS EXTRACTOR',extractorLabel)}
-   ${detailCell('TAHAP TERAKHIR',d.diagnosticStage)}${detailCell('PESAN DIAGNOSTIK',d.diagnosticMessage)}
-   ${detailCell('TOTAL ERROR',`${d.errorCount} error`)}${detailCell('DURASI EKSTRAK TERAKHIR',d.lastExtractDurationMs?`${(d.lastExtractDurationMs/1000).toFixed(1)} detik`:'Belum ada data')}
-   ${detailCell('STATUS LISENSI',d.licenseState)}${detailCell('DEVICE INFO VERSION',d.infoReceived?'Lengkap / pernah diterima':'Belum diterima')}
-   ${detailCell('UID LISENSI',`…${d.uid.slice(-8)}`)}${detailCell('ID SESI',`…${d.sessionId.slice(-8)}`)}
-  </div></details>`;
-  const deviceKey=`${d.uid}::${d.sessionId}`;
-  // Volatile fields (last-seen and battery telemetry) are patched in place. Everything
-  // else participates in the signature so only a genuinely changed device is redrawn.
-  const stable={...d,lastSeen:0,batteryPercent:null,batteryStatus:'',charging:false,batteryTemperatureC:null};
-  const signature=JSON.stringify(stable);
-  let card=existing.get(deviceKey);
-  if(card&&card.__renderSignature===signature){
-   const time=fmt(d.lastSeen);
-   card.querySelectorAll('[data-live="last-seen"]').forEach(el=>el.textContent=time);
-   const batteryEl=card.querySelector('[data-live="battery-detail"] strong');if(batteryEl)batteryEl.textContent=battery;
-   existing.delete(deviceKey);
-  }else{
-   const wasOpen=!!card?.querySelector('.device-details')?.open;
-   const html=`<article class="device-intel-card" data-device-key="${esc(deviceKey)}"><div class="device-intel-head"><div class="device-avatar">▣</div><div class="device-main"><div class="device-name">${esc(name)}</div><div class="device-owner">${esc(d.label)} · Serial •••• ${esc(d.keyLast4)}<br>${esc(d.appVersion)} · Terakhir aktif <span data-live="last-seen">${esc(fmt(d.lastSeen))}</span></div></div><span class="device-health ${state.key}">${state.label}</span></div>
-   <div class="device-quick-grid"><div class="device-quick"><small>SHIZUKU</small><strong>${esc(shizukuLabel)}</strong></div><div class="device-quick"><small>EXTRACTOR</small><strong>${esc(extractorLabel)}</strong></div><div class="device-quick"><small>ANDROID</small><strong>${esc(d.androidVersion||'—')} · ${esc(d.androidSdk||'—')}</strong></div></div>
-   ${lastError}<div class="device-card-footer"><span>${d.isOnline?'<span class="live-dot"></span>Aktif sekarang':'Offline'}</span><span><span data-live="last-seen">${esc(fmt(d.lastSeen))}</span></span></div>${details}</article>`;
-   const holder=document.createElement('div');holder.innerHTML=html.trim();card=holder.firstElementChild;card.__renderSignature=signature;
-   if(wasOpen){const detailsEl=card.querySelector('.device-details');if(detailsEl)detailsEl.open=true}
-   existing.delete(deviceKey);
-  }
-  desired.push(card);
- }
- // Reorder only when needed. Existing nodes stay mounted, preserving scroll and open panels.
- let cursor=container.firstElementChild;
- for(const card of desired){
-  if(card===cursor){cursor=cursor.nextElementSibling;continue}
-  container.insertBefore(card,cursor);
- }
- for(const stale of existing.values())stale.remove();
+ // Patch existing cards in place. Realtime changes never replace cards or collapse details.
+ for(const [key,card] of existing){if(!allKeys.has(key)){card.remove();existing.delete(key)}}
+ const visibleKeys=new Set(filtered.map(d=>`${d.uid}::${d.sessionId}`));
+ for(const d of devices){const key=`${d.uid}::${d.sessionId}`;let card=existing.get(key);if(!card){card=createDeviceCard(d);container.appendChild(card)}patchDeviceCard(card,d);card.hidden=!visibleKeys.has(key)}
+ let empty=container.querySelector('[data-device-empty]');if(!empty){empty=document.createElement('div');empty.className='empty';empty.dataset.deviceEmpty='1';container.appendChild(empty)}
+ empty.hidden=filtered.length>0;
+ const emptyMessages={online:'Tidak ada perangkat online yang cocok dengan pencarian.',offline:'Tidak ada perangkat offline.',error:'Tidak ada perangkat yang melaporkan error aktif. Bagus!',recovery:'Tidak ada perangkat yang sedang dalam pemulihan.'};
+ setTextIfChanged(empty,q?'Tidak ada perangkat pada kategori ini yang cocok dengan pencarian.':emptyMessages[activeDeviceTab]||'Tidak ada perangkat pada kategori ini.');
 }
 function currentDeviceRows(){return deviceRows}
 function renderAdminNotifications(data){adminNotifications=data||{};const items=Object.entries(adminNotifications).map(([id,v])=>({id,...(v||{})})).sort((a,b)=>(b.createdAtMs||0)-(a.createdAtMs||0));if(!items.length){$('adminNotificationList').innerHTML='<div class="empty">Belum ada notifikasi yang dikirim.</div>';return}
@@ -344,7 +381,7 @@ function startLiveStats(){
   renderScriptInstallEvents(data);
  },error=>{$('installEventConnection').textContent='RULES / KONEKSI ERROR';$('installEventConnection').className='status off';$('scriptInstallEventList').innerHTML=`<div class="empty">Tidak dapat membaca /scriptInstallEvents: ${esc(error.message||'PERMISSION_DENIED')}. Periksa Firebase Rules versi 2.5.4.</div>`});
  presenceUnsubscribe=onValue(ref(db,"presence"),snap=>{presenceData=snap.val()||{};presenceLoadError=false;presenceErrorText="";$('liveConnection').textContent="REALTIME AKTIF";$('liveConnection').className="status";renderLiveStats()},error=>{$('liveConnection').textContent="RULES / KONEKSI ERROR";$('liveConnection').className="status off";presenceLoadError=true;presenceErrorText=error?.message||error?.code||"PERMISSION_DENIED";renderLiveStats()});
- liveStatsTimer=setInterval(renderLiveStats,15000);
+ liveStatsTimer=setInterval(renderLiveStats,60000);
 }
 function renderRecords(){renderLiveStats();const q=$('search').value.trim().toLowerCase();const filtered=records.filter(r=>`${r.label||""} ${r.keyLast4||""}`.toLowerCase().includes(q));$('listInfo').textContent=`${filtered.length} lisensi • ${records.length} total`;
 if(!filtered.length){$('list').innerHTML='<div class="empty">Belum ada serial key yang cocok.</div>';return}
@@ -357,7 +394,7 @@ try{const c=await credentialsFor(key);let userCred;try{userCred=await createUser
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(createdKey);showMsg('createMsg','Serial key berhasil disalin.','ok')}catch{showMsg('createMsg','Clipboard tidak tersedia. Salin kode secara manual.','bad')}};
 $('reloadVersionSettingsBtn').onclick=()=>loadVersionSettings();
 $('deviceSearch').addEventListener('input',()=>renderDeviceIntelligence(currentDeviceRows()));
-$('deviceFilter').addEventListener('change',()=>renderDeviceIntelligence(currentDeviceRows()));
+document.querySelectorAll('[data-device-tab]').forEach(button=>{button.addEventListener('click',()=>{const next=button.dataset.deviceTab;if(!['online','offline','error','recovery'].includes(next)||next===activeDeviceTab)return;activeDeviceTab=next;renderDeviceIntelligence(currentDeviceRows())})});
 $('deviceRefreshBtn').onclick=async()=>{const btn=$('deviceRefreshBtn');btn.disabled=true;try{const snap=await get(ref(db,'presence'));presenceData=snap.val()||{};renderLiveStats()}catch(e){showMsg('listMsg',e.message||'Gagal menyegarkan perangkat.','bad')}finally{btn.disabled=false}};
 $('saveVersionSettingsBtn').onclick=async()=>{
  hideMsg('versionSettingsMsg');
